@@ -24,17 +24,18 @@ My current work focuses on:
 
 ## Featured Projects
 
-### [WikiBot — Real-time Voice Agent](https://github.com/chandra23225/wikibot-pipecat) ⭐ New
+### [Real-time Conversational Voice Agent](https://github.com/chandra23225/wikibot-pipecat) ⭐ New
 
-A real-time voice assistant built with **Pipecat** that answers factual questions by searching Wikipedia live during conversation.
+A low-latency conversational voice agent with real-time audio streaming, turn detection, and live external knowledge retrieval — built with **Pipecat**.
 
-Pipeline: `Mic → Whisper STT → Gemini 2.0 Flash (+ Wikipedia tool call) → Kokoro TTS → Speaker`
+Pipeline: `Mic → Silero VAD → Whisper STT → Gemini 2.0 Flash + Wikipedia tool call → Kokoro TTS → Speaker`
 
-- **Pipecat** framework wires the streaming STT→LLM→TTS pipeline with VAD and WebRTC transport
-- **Gemini function calling** fires a Wikipedia lookup mid-conversation and speaks back the result
+- Streaming STT→LLM→TTS pipeline — TTS starts before LLM finishes generating
+- Gemini **function calling** fires a live Wikipedia lookup mid-conversation
+- Per-turn **latency breakdown** logged via `UserBotLatencyObserver` (~1.4s voice-to-voice on CPU)
 - Whisper and Kokoro run locally — only the LLM call hits the network
-- Custom tutorial landing page + 6-step interactive UI guide overlay
-- Deployment config ready for Render + Hugging Face Spaces
+- Interruption handling, VAD-based turn detection, no push-to-talk needed
+- Deployment config for Render (Docker) + Hugging Face Spaces
 
 ### [DecisionVault AI](https://github.com/chandra23225/DecisionVault_AI)
 
